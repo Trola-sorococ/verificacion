@@ -326,8 +326,8 @@
           <input
             type="text"
             id="codeInput"
-            placeholder="Ej. #02 o 2"
-            maxlength="4"
+            placeholder="Ej. #02, 02 o 2"
+            maxlength="6"
             autocomplete="off"
             required
           />
@@ -395,7 +395,7 @@
 
     const TOTAL = PARTICIPANTS.length;
     const STORAGE_KEY = "intercambio_2026_verificacion_v2";
-    const ADMIN_PIN = "030810";
+    const ADMIN_PIN = "03081";
 
     let state = { byPerson: {}, byCode: {} };
     let dbRef = null;
@@ -417,14 +417,14 @@
     }
 
     function codeKey(code) {
-      return code.replace(/^#/, "");
+      return String(code).replace(/[^0-9]/g, "").padStart(2, "0");
     }
 
     function parseCode(raw) {
-      const cleaned = raw.trim().replace(/^#/, "");
-      if (!/^\d{1,2}$/.test(cleaned)) return null;
-      const num = parseInt(cleaned, 10);
-      if (num < 1 || num > TOTAL) return null;
+      const digits = String(raw || "").trim().replace(/[^0-9]/g, "");
+      if (!digits) return null;
+      const num = parseInt(digits, 10);
+      if (Number.isNaN(num) || num < 1 || num > TOTAL) return null;
       return formatCode(num);
     }
 
@@ -540,7 +540,7 @@
 
       const code = parseCode(codeInput.value);
       if (!code) {
-        showAlert("Número inválido. Escribe un código entre #01 y #14.", "error");
+        showAlert("Número inválido. Escribe un número del 1 al 14 (ej. 2, 02 o #02).", "error");
         return;
       }
 
@@ -591,4 +591,3 @@
   </script>
 </body>
 </html>
-
