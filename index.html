@@ -416,6 +416,10 @@
       return "#" + String(num).padStart(2, "0");
     }
 
+    function codeKey(code) {
+      return code.replace(/^#/, "");
+    }
+
     function parseCode(raw) {
       const cleaned = raw.trim().replace(/^#/, "");
       if (!/^\d{1,2}$/.test(cleaned)) return null;
@@ -453,7 +457,7 @@
       codesGrid.innerHTML = "";
       for (let i = 1; i <= TOTAL; i++) {
         const code = formatCode(i);
-        const isCovered = Boolean(state.byCode[code]);
+        const isCovered = Boolean(state.byCode[codeKey(code)]);
 
         const slot = document.createElement("div");
         slot.className = "code-slot" + (isCovered ? " verified" : "");
@@ -545,17 +549,18 @@
         return;
       }
 
-      if (state.byCode[code]) {
+      const key = codeKey(code);
+      if (state.byCode[key]) {
         showAlert(`🚨 ¡Alerta de duplicado! El número ${code} ya fue registrado por otro participante. Revisa tu correo definitivo o avísale a Marlon.`, "error");
         return;
       }
 
       if (dbRef) {
         dbRef.child("byPerson").child(personName).set(code);
-        dbRef.child("byCode").child(code).set(personName);
+        dbRef.child("byCode").child(key).set(personName);
       } else {
         state.byPerson[personName] = code;
-        state.byCode[code] = personName;
+        state.byCode[key] = personName;
         saveLocal();
         render();
       }
@@ -586,3 +591,4 @@
   </script>
 </body>
 </html>
+```[cite: 3, 5, 6, 8, 9, 10]
