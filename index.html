@@ -1,594 +1,588 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Verificación de Códigos — Intercambio Navideño 2026</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --card-border: #334155;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --accent: #22c55e;
-            --accent-hover: #16a34a;
-            --danger: #ef4444;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificación de Códigos — Intercambio Navideño 2026</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --danger: #ef4444;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-        body {
-            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 24px 16px;
-        }
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 560px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
+    .container {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
 
-        .card {
-            background: var(--card);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-        }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
 
-        header {
-            text-align: center;
-        }
+    header {
+      text-align: center;
+    }
 
-        header h1 {
-            font-size: 1.5rem;
-            margin-bottom: 6px;
-        }
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
 
-        header p {
-            color: var(--muted);
-            font-size: 0.92rem;
-            line-height: 1.45;
-        }
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
 
-        .progress-wrap {
-            margin-top: 18px;
-        }
+    .progress-wrap {
+      margin-top: 18px;
+    }
 
-        .progress-label {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            color: var(--muted);
-            margin-bottom: 6px;
-            font-weight: 600;
-        }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
 
-        .progress-bar {
-            width: 100%;
-            height: 10px;
-            background: #0f172a;
-            border-radius: 999px;
-            overflow: hidden;
-            border: 1px solid var(--card-border);
-        }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
 
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #10b981, #22c55e);
-            transition: width 0.35s ease;
-        }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #22c55e);
+      transition: width 0.35s ease;
+    }
 
-        .form-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            margin-top: 20px;
-        }
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
 
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
-        .field label {
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: #cbd5e1;
-        }
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
 
-        select,
-        input[type="text"] {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 10px;
-            border: 1px solid var(--card-border);
-            background: #0f172a;
-            color: var(--text);
-            font-size: 1rem;
-            outline: none;
-        }
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
 
-        input[type="text"] {
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
+    input[type="text"] {
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
 
-        select:focus,
-        input[type="text"]:focus {
-            border-color: var(--accent);
-        }
+    select:focus,
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
 
-        button.btn-submit {
-            margin-top: 4px;
-            width: 100%;
-            padding: 13px 20px;
-            border: none;
-            border-radius: 10px;
-            background: var(--accent);
-            color: #052e16;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.1s;
-        }
+    button.btn-submit {
+      margin-top: 4px;
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
 
-        button.btn-submit:hover {
-            background: var(--accent-hover);
-        }
+    button.btn-submit:hover {
+      background: var(--accent-hover);
+    }
 
-        button.btn-submit:active {
-            transform: scale(0.99);
-        }
+    button.btn-submit:active {
+      transform: scale(0.99);
+    }
 
-        .alert {
-            margin-top: 14px;
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: none;
-            line-height: 1.4;
-        }
+    .alert {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+      line-height: 1.4;
+    }
 
-        .alert.success {
-            display: block;
-            background: rgba(34, 197, 94, 0.15);
-            border: 1px solid rgba(34, 197, 94, 0.4);
-            color: #86efac;
-        }
+    .alert.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
 
-        .alert.error {
-            display: block;
-            background: rgba(239, 68, 68, 0.15);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            color: #fca5a5;
-        }
+    .alert.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
 
-        .section-title {
-            font-size: 0.95rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--muted);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .codes-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
+    .codes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
 
-        @media (min-width: 440px) {
-            .codes-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+    @media (min-width: 440px) {
+      .codes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
 
-        .code-slot {
-            background: #0f172a;
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            padding: 11px 8px;
-            text-align: center;
-            transition: all 0.25s ease;
-        }
+    .code-slot {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 11px 8px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
 
-        .code-slot .num {
-            display: block;
-            font-size: 1.05rem;
-            font-weight: 800;
-            margin-bottom: 3px;
-        }
+    .code-slot .num {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
 
-        .code-slot .status {
-            font-size: 0.76rem;
-            color: var(--muted);
-        }
+    .code-slot .status {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
 
-        .code-slot.verified {
-            background: rgba(34, 197, 94, 0.12);
-            border-color: rgba(34, 197, 94, 0.5);
-        }
+    .code-slot.verified {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
 
-        .code-slot.verified .num {
-            color: #4ade80;
-        }
+    .code-slot.verified .num {
+      color: #4ade80;
+    }
 
-        .code-slot.verified .status {
-            color: #86efac;
-            font-weight: 600;
-        }
+    .code-slot.verified .status {
+      color: #86efac;
+      font-weight: 600;
+    }
 
-        .people-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-            margin-top: 16px;
-            padding-top: 16px;
-            border-top: 1px solid var(--card-border);
-        }
+    .people-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--card-border);
+    }
 
-        .person-pill {
-            background: #0f172a;
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 0.84rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .person-pill {
+      background: #0f172a;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .person-pill.done {
-            border-color: rgba(34, 197, 94, 0.45);
-            color: #86efac;
-        }
+    .person-pill.done {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
 
-        .banner-complete {
-            display: none;
-            text-align: center;
-            padding: 16px;
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.1));
-            border: 1px solid rgba(34, 197, 94, 0.5);
-            color: #bbf7d0;
-            font-weight: 600;
-            margin-top: 16px;
-        }
+    .banner-complete {
+      display: none;
+      text-align: center;
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(16, 185, 129, 0.1));
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #bbf7d0;
+      font-weight: 600;
+      margin-top: 16px;
+    }
 
-        .footer-actions {
-            text-align: center;
-            margin-top: 16px;
-        }
+    .footer-actions {
+      text-align: center;
+      margin-top: 16px;
+    }
 
-        .btn-reset {
-            background: transparent;
-            border: 1px solid var(--card-border);
-            color: var(--muted);
-            font-size: 0.78rem;
-            padding: 6px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+    .btn-reset {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
 
-        .btn-reset:hover {
-            background: rgba(239, 68, 68, 0.15);
-            border-color: var(--danger);
-            color: #fca5a5;
-        }
-    </style>
+    .btn-reset:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+  </style>
 </head>
-
 <body>
-    <div class="container">
-        <div class="card">
-            <header>
-                <h1>🎄 Verificación del Intercambio</h1>
-                <p>Selecciona <strong>tu nombre</strong> y escribe el <strong>código (#01 al #14)</strong> de la persona
-                    que te tocó en tu correo definitivo. El tablero nunca muestra a quién corresponde cada número.</p>
-            </header>
+  <div class="container">
+    <div class="card">
+      <header>
+        <h1>🎄 Verificación del Intercambio</h1>
+        <p>Selecciona <strong>tu nombre</strong> y escribe el <strong>código (#01 al #14)</strong> de la persona que te tocó en tu correo definitivo. El tablero nunca muestra a quién corresponde cada número.</p>
+      </header>
 
-            <div class="progress-wrap">
-                <div class="progress-label">
-                    <span>Participantes verificados</span>
-                    <span id="counterText">0 / 14</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-            </div>
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Participantes verificados</span>
+          <span id="counterText">0 / 14</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
 
-            <form id="verifyForm" class="form-stack">
-                <div class="field">
-                    <label for="personSelect">1. Tu nombre (quién entró)</label>
-                    <select id="personSelect" required>
-                        <option value="">-- Selecciona tu nombre --</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="codeInput">2. Número de la persona a la que le vas a regalar</label>
-                    <input type="text" id="codeInput" placeholder="Ej. #02 o 2" maxlength="4" autocomplete="off"
-                        required />
-                </div>
-
-                <button type="submit" class="btn-submit">Confirmar mi asignación</button>
-            </form>
-
-            <div id="alertBox" class="alert"></div>
-            <div id="completeBanner" class="banner-complete">
-                🎉 ¡14 de 14 verificados! Todos tienen pareja única y nadie quedó repetido.
-            </div>
+      <form id="verifyForm" class="form-stack">
+        <div class="field">
+          <label for="personSelect">1. Tu nombre (quién entró)</label>
+          <select id="personSelect" required>
+            <option value="">-- Selecciona tu nombre --</option>
+          </select>
         </div>
 
-        <div class="card">
-            <div class="section-title">
-                <span>Números de receptores cubiertos (#01 – #14)</span>
-                <span id="syncBadge" style="font-size: 0.75rem;">Modo Local</span>
-            </div>
-            <div class="codes-grid" id="codesGrid"></div>
-
-            <div class="section-title" style="margin-top: 20px; margin-bottom: 0;">
-                <span>Quiénes ya confirmaron</span>
-            </div>
-            <div class="people-list" id="peopleList"></div>
-
-            <div class="footer-actions">
-                <button type="button" class="btn-reset" id="resetBtn">Reiniciar tablero (Admin)</button>
-            </div>
+        <div class="field">
+          <label for="codeInput">2. Número de la persona a la que le vas a regalar</label>
+          <input
+            type="text"
+            id="codeInput"
+            placeholder="Ej. #02 o 2"
+            maxlength="4"
+            autocomplete="off"
+            required
+          />
         </div>
+
+        <button type="submit" class="btn-submit">Confirmar mi asignación</button>
+      </form>
+
+      <div id="alertBox" class="alert"></div>
+      <div id="completeBanner" class="banner-complete">
+        🎉 ¡14 de 14 verificados! Todos tienen pareja única y nadie quedó repetido.
+      </div>
     </div>
 
-    <!-- Firebase SDK (opcional para ver las confirmaciones en vivo entre todos) -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <div class="card">
+      <div class="section-title">
+        <span>Números de receptores cubiertos (#01 – #14)</span>
+        <span id="syncBadge" style="font-size: 0.75rem;">Modo Local</span>
+      </div>
+      <div class="codes-grid" id="codesGrid"></div>
 
-    <script>
-        // =========================================================================
-        // OPCIONAL: Pega aquí tu firebaseConfig para sincronización en tiempo real.
-        // =========================================================================
-        const firebaseConfig = {
-            apiKey: "",
-            authDomain: "",
-            databaseURL: "",
-            projectId: "",
-            storageBucket: "",
-            messagingSenderId: "",
-            appId: ""
-        };
+      <div class="section-title" style="margin-top: 20px; margin-bottom: 0;">
+        <span>Quiénes ya confirmaron</span>
+      </div>
+      <div class="people-list" id="peopleList"></div>
 
-        // Cada participante tiene asociado su propio número de receptor (#01 a #14)
-        // para evitar que alguien ingrese por error su propio número.
-        const PARTICIPANTS = [
-            { name: "Ana", ownCode: "#14" },
-            { name: "Belén", ownCode: "#03" },
-            { name: "Darío", ownCode: "#09" },
-            { name: "Dulce", ownCode: "#06" },
-            { name: "Emanuel", ownCode: "#12" },
-            { name: "Gaby", ownCode: "#05" },
-            { name: "Jakeline", ownCode: "#04" },
-            { name: "Joakin", ownCode: "#10" },
-            { name: "Jonathan", ownCode: "#08" },
-            { name: "Marlon", ownCode: "#01" },
-            { name: "Max", ownCode: "#02" },
-            { name: "Osmar", ownCode: "#11" },
-            { name: "Ritta", ownCode: "#13" },
-            { name: "Vinicio", ownCode: "#07" }
-        ];
+      <div class="footer-actions">
+        <button type="button" class="btn-reset" id="resetBtn">Reiniciar tablero (Admin)</button>
+      </div>
+    </div>
+  </div>
 
-        const TOTAL = PARTICIPANTS.length;
-        const STORAGE_KEY = "intercambio_2026_verificacion_v2";
-        const ADMIN_PIN = "030810";
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
-        // Estructura: { byPerson: { "Marlon": "#02" }, byCode: { "#02": "Marlon" } }
-        let state = { byPerson: {}, byCode: {} };
-        let dbRef = null;
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC-ZnH1EJP9-ETWzGhjyjA2B6_3Dv64cvE",
+      authDomain: "verificacion-8de47.firebaseapp.com",
+      databaseURL: "https://verificacion-8de47-default-rtdb.firebaseio.com",
+      projectId: "verificacion-8de47",
+      storageBucket: "verificacion-8de47.firebasestorage.app",
+      messagingSenderId: "691646258545",
+      appId: "1:691646258545:web:1162bb1708b7debf19ead0",
+      measurementId: "G-WQHK4G5BX0"
+    };
 
-        const personSelect = document.getElementById("personSelect");
-        const codeInput = document.getElementById("codeInput");
-        const verifyForm = document.getElementById("verifyForm");
-        const alertBox = document.getElementById("alertBox");
-        const codesGrid = document.getElementById("codesGrid");
-        const peopleList = document.getElementById("peopleList");
-        const counterText = document.getElementById("counterText");
-        const progressFill = document.getElementById("progressFill");
-        const completeBanner = document.getElementById("completeBanner");
-        const syncBadge = document.getElementById("syncBadge");
-        const resetBtn = document.getElementById("resetBtn");
+    const PARTICIPANTS = [
+      { name: "Ana", ownCode: "#14" },
+      { name: "Belén", ownCode: "#03" },
+      { name: "Darío", ownCode: "#09" },
+      { name: "Dulce", ownCode: "#06" },
+      { name: "Emanuel", ownCode: "#12" },
+      { name: "Gaby", ownCode: "#05" },
+      { name: "Jakeline", ownCode: "#04" },
+      { name: "Joakin", ownCode: "#10" },
+      { name: "Jonathan", ownCode: "#08" },
+      { name: "Marlon", ownCode: "#01" },
+      { name: "Max", ownCode: "#02" },
+      { name: "Osmar", ownCode: "#11" },
+      { name: "Ritta", ownCode: "#13" },
+      { name: "Vinicio", ownCode: "#07" }
+    ];
 
-        function formatCode(num) {
-            return "#" + String(num).padStart(2, "0");
-        }
+    const TOTAL = PARTICIPANTS.length;
+    const STORAGE_KEY = "intercambio_2026_verificacion_v2";
+    const ADMIN_PIN = "030810";
 
-        function parseCode(raw) {
-            const cleaned = raw.trim().replace(/^#/, "");
-            if (!/^\d{1,2}$/.test(cleaned)) return null;
-            const num = parseInt(cleaned, 10);
-            if (num < 1 || num > TOTAL) return null;
-            return formatCode(num);
-        }
+    let state = { byPerson: {}, byCode: {} };
+    let dbRef = null;
 
-        function showAlert(message, type) {
-            alertBox.textContent = message;
-            alertBox.className = "alert " + type;
-        }
+    const personSelect = document.getElementById("personSelect");
+    const codeInput = document.getElementById("codeInput");
+    const verifyForm = document.getElementById("verifyForm");
+    const alertBox = document.getElementById("alertBox");
+    const codesGrid = document.getElementById("codesGrid");
+    const peopleList = document.getElementById("peopleList");
+    const counterText = document.getElementById("counterText");
+    const progressFill = document.getElementById("progressFill");
+    const completeBanner = document.getElementById("completeBanner");
+    const syncBadge = document.getElementById("syncBadge");
+    const resetBtn = document.getElementById("resetBtn");
 
-        function populateSelect() {
-            const currentVal = personSelect.value;
-            personSelect.innerHTML = '<option value="">-- Selecciona tu nombre --</option>';
+    function formatCode(num) {
+      return "#" + String(num).padStart(2, "0");
+    }
 
-            PARTICIPANTS.forEach((p) => {
-                const option = document.createElement("option");
-                option.value = p.name;
-                const alreadyDone = Boolean(state.byPerson[p.name]);
-                option.textContent = alreadyDone ? `${p.name} (Ya verificado ✅)` : p.name;
-                option.disabled = alreadyDone;
-                personSelect.appendChild(option);
-            });
+    function parseCode(raw) {
+      const cleaned = raw.trim().replace(/^#/, "");
+      if (!/^\d{1,2}$/.test(cleaned)) return null;
+      const num = parseInt(cleaned, 10);
+      if (num < 1 || num > TOTAL) return null;
+      return formatCode(num);
+    }
 
-            if (currentVal && !state.byPerson[currentVal]) {
-                personSelect.value = currentVal;
-            }
-        }
+    function showAlert(message, type) {
+      alertBox.textContent = message;
+      alertBox.className = "alert " + type;
+    }
 
-        function render() {
-            populateSelect();
+    function populateSelect() {
+      const currentVal = personSelect.value;
+      personSelect.innerHTML = '<option value="">-- Selecciona tu nombre --</option>';
 
-            // 1. Cuadrícula anónima de códigos #01 al #14 (solo muestra si ya tiene amigo secreto)
-            codesGrid.innerHTML = "";
-            for (let i = 1; i <= TOTAL; i++) {
-                const code = formatCode(i);
-                const isCovered = Boolean(state.byCode[code]);
+      PARTICIPANTS.forEach((p) => {
+        const option = document.createElement("option");
+        option.value = p.name;
+        const alreadyDone = Boolean(state.byPerson[p.name]);
+        option.textContent = alreadyDone ? `${p.name} (Ya verificado ✅)` : p.name;
+        option.disabled = alreadyDone;
+        personSelect.appendChild(option);
+      });
 
-                const slot = document.createElement("div");
-                slot.className = "code-slot" + (isCovered ? " verified" : "");
-                slot.innerHTML = `
+      if (currentVal && !state.byPerson[currentVal]) {
+        personSelect.value = currentVal;
+      }
+    }
+
+    function render() {
+      populateSelect();
+
+      codesGrid.innerHTML = "";
+      for (let i = 1; i <= TOTAL; i++) {
+        const code = formatCode(i);
+        const isCovered = Boolean(state.byCode[code]);
+
+        const slot = document.createElement("div");
+        slot.className = "code-slot" + (isCovered ? " verified" : "");
+        slot.innerHTML = `
           <span class="num">${code}</span>
           <span class="status">${isCovered ? "✅ Ya tiene regalo" : "⏳ Sin confirmar"}</span>
         `;
-                codesGrid.appendChild(slot);
-            }
+        codesGrid.appendChild(slot);
+      }
 
-            // 2. Lista de participantes que ya entraron a verificar (sin revelar qué número pusieron)
-            peopleList.innerHTML = "";
-            PARTICIPANTS.forEach((p) => {
-                const isDone = Boolean(state.byPerson[p.name]);
-                const pill = document.createElement("div");
-                pill.className = "person-pill" + (isDone ? " done" : "");
-                pill.innerHTML = `
+      peopleList.innerHTML = "";
+      PARTICIPANTS.forEach((p) => {
+        const isDone = Boolean(state.byPerson[p.name]);
+        const pill = document.createElement("div");
+        pill.className = "person-pill" + (isDone ? " done" : "");
+        pill.innerHTML = `
           <span>${p.name}</span>
           <span>${isDone ? "✅" : "⏳"}</span>
         `;
-                peopleList.appendChild(pill);
-            });
+        peopleList.appendChild(pill);
+      });
 
-            // 3. Barra de progreso
-            const count = Object.keys(state.byPerson).length;
-            counterText.textContent = `${count} / ${TOTAL}`;
-            progressFill.style.width = `${(count / TOTAL) * 100}%`;
-            completeBanner.style.display = count === TOTAL ? "block" : "none";
+      const count = Object.keys(state.byPerson).length;
+      counterText.textContent = `${count} / ${TOTAL}`;
+      progressFill.style.width = `${(count / TOTAL) * 100}%`;
+      completeBanner.style.display = count === TOTAL ? "block" : "none";
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadLocal() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && saved.byPerson && saved.byCode) {
+          state = saved;
         }
+      } catch {
+        state = { byPerson: {}, byCode: {} };
+      }
+      render();
+    }
 
-        function saveLocal() {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        }
+    function initStorage() {
+      if (firebaseConfig.apiKey && firebaseConfig.databaseURL) {
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        dbRef = db.ref("verificacion_intercambio_2026_v2");
+        syncBadge.textContent = "🟢 En vivo";
 
-        function loadLocal() {
-            try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-                if (saved && saved.byPerson && saved.byCode) {
-                    state = saved;
-                }
-            } catch {
-                state = { byPerson: {}, byCode: {} };
-            }
-            render();
-        }
-
-        function initStorage() {
-            if (firebaseConfig.apiKey && firebaseConfig.databaseURL) {
-                firebase.initializeApp(firebaseConfig);
-                const db = firebase.database();
-                dbRef = db.ref("verificacion_intercambio_2026_v2");
-                syncBadge.textContent = "🟢 En vivo";
-
-                dbRef.on("value", (snapshot) => {
-                    const data = snapshot.val();
-                    state = {
-                        byPerson: (data && data.byPerson) || {},
-                        byCode: (data && data.byCode) || {}
-                    };
-                    render();
-                });
-            } else {
-                loadLocal();
-            }
-        }
-
-        verifyForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-
-            const personName = personSelect.value.trim();
-            const participant = PARTICIPANTS.find((p) => p.name === personName);
-
-            if (!participant) {
-                showAlert("Por favor, selecciona tu nombre de la lista.", "error");
-                return;
-            }
-
-            if (state.byPerson[personName]) {
-                showAlert(`⚠️ ${personName}, tu verificación ya estaba registrada.`, "error");
-                return;
-            }
-
-            const code = parseCode(codeInput.value);
-            if (!code) {
-                showAlert("Número inválido. Escribe un código entre #01 y #14.", "error");
-                return;
-            }
-
-            if (code === participant.ownCode) {
-                showAlert(`⚠️ Ese es tu propio número (${code}), ${personName}. Escribe el número que llegó en tu correo.`, "error");
-                return;
-            }
-
-            if (state.byCode[code]) {
-                showAlert(`🚨 ¡Alerta de duplicado! El número ${code} ya fue registrado por otro participante. Revisa tu correo definitivo o avísale a Marlon.`, "error");
-                return;
-            }
-
-            if (dbRef) {
-                dbRef.child("byPerson").child(personName).set(code);
-                dbRef.child("byCode").child(code).set(personName);
-            } else {
-                state.byPerson[personName] = code;
-                state.byCode[code] = personName;
-                saveLocal();
-                render();
-            }
-
-            showAlert(`✅ ¡Gracias, ${personName}! El código ${code} quedó confirmado sin revelar secretos.`, "success");
-            personSelect.value = "";
-            codeInput.value = "";
+        dbRef.on("value", (snapshot) => {
+          const data = snapshot.val();
+          state = {
+            byPerson: (data && data.byPerson) || {},
+            byCode: (data && data.byCode) || {}
+          };
+          render();
         });
+      } else {
+        loadLocal();
+      }
+    }
 
-        resetBtn.addEventListener("click", () => {
-            const pin = prompt("Ingresa el PIN de administrador para reiniciar el tablero:");
-            if (pin !== ADMIN_PIN) {
-                if (pin !== null) alert("PIN incorrecto.");
-                return;
-            }
+    verifyForm.addEventListener("submit", (e) => {
+      e.preventDefault();
 
-            if (dbRef) {
-                dbRef.remove();
-            } else {
-                state = { byPerson: {}, byCode: {} };
-                saveLocal();
-                render();
-            }
-            alertBox.style.display = "none";
-        });
+      const personName = personSelect.value.trim();
+      const participant = PARTICIPANTS.find((p) => p.name === personName);
 
-        initStorage();
-    </script>
+      if (!participant) {
+        showAlert("Por favor, selecciona tu nombre de la lista.", "error");
+        return;
+      }
+
+      if (state.byPerson[personName]) {
+        showAlert(`⚠️ ${personName}, tu verificación ya estaba registrada.`, "error");
+        return;
+      }
+
+      const code = parseCode(codeInput.value);
+      if (!code) {
+        showAlert("Número inválido. Escribe un código entre #01 y #14.", "error");
+        return;
+      }
+
+      if (code === participant.ownCode) {
+        showAlert(`⚠️ Ese es tu propio número (${code}), ${personName}. Escribe el número que llegó en tu correo.`, "error");
+        return;
+      }
+
+      if (state.byCode[code]) {
+        showAlert(`🚨 ¡Alerta de duplicado! El número ${code} ya fue registrado por otro participante. Revisa tu correo definitivo o avísale a Marlon.`, "error");
+        return;
+      }
+
+      if (dbRef) {
+        dbRef.child("byPerson").child(personName).set(code);
+        dbRef.child("byCode").child(code).set(personName);
+      } else {
+        state.byPerson[personName] = code;
+        state.byCode[code] = personName;
+        saveLocal();
+        render();
+      }
+
+      showAlert(`✅ ¡Gracias, ${personName}! El código ${code} quedó confirmado sin revelar secretos.`, "success");
+      personSelect.value = "";
+      codeInput.value = "";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      const pin = prompt("Ingresa el PIN de administrador para reiniciar el tablero:");
+      if (pin !== ADMIN_PIN) {
+        if (pin !== null) alert("PIN incorrecto.");
+        return;
+      }
+
+      if (dbRef) {
+        dbRef.remove();
+      } else {
+        state = { byPerson: {}, byCode: {} };
+        saveLocal();
+        render();
+      }
+      alertBox.style.display = "none";
+    });
+
+    initStorage();
+  </script>
 </body>
-
 </html>
